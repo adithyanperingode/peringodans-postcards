@@ -70,7 +70,7 @@
     <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3"/>
     <circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="2"/>
     <defs><path id="arc" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
-    <text font-family="Special Elite, monospace" font-size="10" fill="currentColor" letter-spacing="1.5"><textPath href="#arc" startOffset="0">PERINGODAN · PUNE · INDIA ·</textPath></text>
+    <text font-family="Special Elite, monospace" font-size="10" fill="currentColor"><textPath href="#arc" startOffset="0" textLength="282" lengthAdjust="spacing">PERINGODAN ★ PUNE ★ INDIA ★</textPath></text>
     <text x="60" y="56" text-anchor="middle" font-family="Special Elite, monospace" font-size="12" fill="currentColor">SWAP</text>
     <text x="60" y="72" text-anchor="middle" font-family="Special Elite, monospace" font-size="12" fill="currentColor">WITH ME</text>
   </svg>
@@ -101,7 +101,7 @@
 <script>
 /* ===== EDIT HERE =====
    Sent a card? Add its number to SENT and it disappears from the page.
-   Photos sit next to this file, named like "P14 Tiger.jpg".          */
+   Photos: thumbs/P14.jpg (small preview) and large/P14.jpg (tap view). */
 const SENT = [];
 
 // [id, name, category, photo file, extra tag]
@@ -228,7 +228,7 @@ Object.entries(CATS).forEach(([k,v])=>{
 document.getElementById("q").oninput=e=>{q=e.target.value.toLowerCase().trim();draw();};
 
 function tagHTML(t){return t&&TAGS[t]?`<span class="tag ${TAGS[t][1]}">${TAGS[t][0]}</span>`:"";}
-function photo(c){return `<img loading="lazy" src="${encodeURI(c[3])}" alt="${c[1]}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${c[0]}'}))">`;}
+function photo(c){return `<img loading="lazy" src="thumbs/${c[0]}.jpg" alt="${c[1]}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${c[0]}'}))">`;}
 
 function draw(){
   const list=CARDS.filter(c=>!SENT.includes(c[0]) && (cat==="all"||c[2]===cat) &&
@@ -240,7 +240,7 @@ function draw(){
 }
 const dlg=document.getElementById("dlg");
 function open(c){
-  document.getElementById("dimg").src=encodeURI(c[3]);
+  document.getElementById("dimg").src="large/"+c[0]+".jpg";
   document.getElementById("did").textContent=c[0];
   document.getElementById("dnm").textContent=c[1];
   document.getElementById("dtags").innerHTML=tagHTML(c[4]);
