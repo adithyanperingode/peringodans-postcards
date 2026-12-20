@@ -5,66 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peringodan's Postcards</title>
 <meta name="description" content="Peringodan's Postcards – cards available for swap from Adhi in Pune, India. Pick one by its number.">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Special+Elite&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f4ecdc; --card:#fffaf0; --ink:#2b2420; --muted:#7a6a5c;
-    --red:#c8372d; --blue:#1f4e8c; --line:#e2d5bd; --chip:#efe3cc;
+    --paper:#f7efdc; --card:#fffaf0; --ink:#2a2420; --muted:#76685a;
+    --red:#b8262c; --blue:#2c5d9e; --yellow:#e9c46a; --line:#e3d4b4; --chip:#f1e4c6;
   }
   @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --paper:#1d1a17; --card:#2a2622; --ink:#f1e8da; --muted:#b3a593;
-      --line:#3d3731; --chip:#3a332c;
-    }
-  }
-  :root[data-theme="dark"]{
-    --paper:#1d1a17; --card:#2a2622; --ink:#f1e8da; --muted:#b3a593;
-    --line:#3d3731; --chip:#3a332c;
+    :root{ --paper:#1c1a17; --card:#29251f; --ink:#f1e8da; --muted:#b3a593; --line:#3d3731; --chip:#3a332a; }
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
-  .airmail{height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,transparent 14px 28px,var(--blue) 28px 42px,transparent 42px 56px)}
-  header{max-width:1100px;margin:0 auto;padding:32px 16px 8px}
-  h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,7vw,3.6rem);margin:0;line-height:1}
-  .sub{color:var(--muted);margin:6px 0 18px}
-  .how{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem}
+  /* post-box red band with a stamp-perforation edge */
+  .band{height:14px;background:var(--red);
+    -webkit-mask:radial-gradient(circle 4px at 8px 14px,transparent 98%,#000) 0 0/16px 14px repeat-x;
+            mask:radial-gradient(circle 4px at 8px 14px,transparent 98%,#000) 0 0/16px 14px repeat-x}
+  .band.bottom{transform:scaleY(-1)}
+  header{max-width:1100px;margin:0 auto;padding:28px 16px 8px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+  h1{font-family:"Rozha One",Georgia,serif;font-weight:400;font-size:clamp(2.1rem,6.5vw,3.4rem);margin:0;line-height:1.05;color:var(--red)}
+  .sub{color:var(--ink);margin:10px 0 0;font-size:1.02rem;max-width:620px}
+  .postmark{width:118px;height:118px;color:var(--blue);opacity:.85;transform:rotate(-12deg)}
+  @media (max-width:560px){ .postmark{width:84px;height:84px} }
+  .how{max-width:1100px;margin:14px auto 0;padding:0 16px}
+  .how div{background:var(--card);border:2px dashed var(--line);border-left:6px solid var(--yellow);border-radius:10px;padding:14px 18px}
+  .how h2{font-family:"Special Elite",monospace;font-weight:400;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:0 0 6px}
+  .how ul{margin:0;padding-left:18px}
+  .how li{margin:4px 0}
   .how b{color:var(--red)}
   .controls{max-width:1100px;margin:0 auto;padding:18px 16px 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 12px;border-radius:999px;font:500 .88rem Inter,sans-serif;cursor:pointer}
-  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
   input[type=search]{flex:1 1 200px;min-width:0;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
   .count{max-width:1100px;margin:0 auto;padding:4px 16px;color:var(--muted);font-size:.85rem}
-  main{max-width:1100px;margin:0 auto;padding:8px 16px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
-  .pc{background:var(--card);border-radius:10px;padding:8px 8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.08);cursor:pointer;transition:transform .15s}
+  main{max-width:1100px;margin:0 auto;padding:8px 16px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
+  .pc{background:var(--card);border-radius:8px;padding:8px 8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.08);cursor:pointer;transition:transform .15s}
   .pc:hover{transform:translateY(-3px) rotate(-.5deg)}
-  .ph{aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:var(--chip);display:grid;place-items:center}
+  .ph{aspect-ratio:3/2;border-radius:4px;overflow:hidden;background:var(--chip);display:grid;place-items:center}
   .ph img{width:100%;height:100%;object-fit:cover;display:block}
-  .ph span{font-family:Caveat,cursive;font-size:2rem;color:var(--muted)}
-  .id{font-family:Caveat,cursive;font-size:1.6rem;color:var(--red);line-height:1;margin-top:8px}
-  .nm{font-size:.86rem;font-weight:500;margin-top:2px}
+  .ph span{font-family:"Special Elite",monospace;font-size:1.6rem;color:var(--muted)}
+  .id{font-family:"Special Elite",monospace;font-size:1.15rem;color:var(--red);line-height:1;margin-top:9px;display:inline-block;border:1.5px solid var(--red);border-radius:4px;padding:3px 6px 2px}
+  .nm{font-size:.86rem;font-weight:500;margin-top:6px}
   .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
   .tag{font-size:.7rem;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
-  .tag.in{background:#e7f0e3;color:#3d6b2f}
-  .tag.two{background:#fdeedc;color:#a0581b}
-  dialog{border:none;border-radius:14px;padding:0;max-width:min(92vw,820px);background:var(--card);color:var(--ink)}
+  .tag.in{background:#e3ecf7;color:#2c5d9e}
+  .tag.two{background:#fbecc8;color:#8a5a00}
+  dialog{border:none;border-radius:12px;padding:0;max-width:min(92vw,820px);background:var(--card);color:var(--ink)}
   dialog::backdrop{background:rgba(0,0,0,.7)}
   dialog img{width:100%;display:block;max-height:70vh;object-fit:contain;background:#000}
   .dl{padding:14px 18px 18px}
   .dl .id{margin:0}
   .close{position:absolute;top:8px;right:10px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:999px;width:34px;height:34px;font-size:1.2rem;cursor:pointer}
-  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 32px}
+  footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 16px 28px}
+  footer .h{color:var(--red)}
 </style>
 </head>
 <body>
-<div class="airmail"></div>
+<div class="band"></div>
 <header>
-  <h1>Peringodan's Postcards</h1>
-  <p class="sub">Hello from Pune, India! These are the postcards I can send you right now.</p>
-  <div class="how">
-    <b>How to pick:</b> tap a card to see it bigger, then send me its number (like <b>P42</b>).
-    No preference? Just say "surprise me" and I'll choose one I think you'll love.
+  <div>
+    <h1>Peringodan's Postcards</h1>
+    <p class="sub">Hi, I'm Adithyan Peringode from Pune, India. These are the postcards I'd be happy to swap with you. Pick one you love and let me know!</p>
   </div>
+  <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="2"/>
+    <defs><path id="arc" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+    <text font-family="Special Elite, monospace" font-size="10" fill="currentColor" letter-spacing="1.5"><textPath href="#arc" startOffset="0">PERINGODAN · PUNE · INDIA ·</textPath></text>
+    <text x="60" y="56" text-anchor="middle" font-family="Special Elite, monospace" font-size="12" fill="currentColor">SWAP</text>
+    <text x="60" y="72" text-anchor="middle" font-family="Special Elite, monospace" font-size="12" fill="currentColor">WITH ME</text>
+  </svg>
 </header>
+<section class="how"><div>
+  <h2>How to pick</h2>
+  <ul>
+    <li><b>See one you like?</b> Tap it to see it bigger, then send me its number, like P42.</li>
+    <li><b>No preference?</b> Just say "surprise me" and I'll pick one I think you'll love.</li>
+    <li><b>Want something special?</b> I can send a classic yellow Indian postcard, or make a handmade one just for you. Just message me.</li>
+  </ul>
+</div></section>
 
 <div class="controls" id="chips"></div>
 <div class="controls"><input type="search" id="q" placeholder="Search: tiger, lighthouse, cat, temple…"></div>
@@ -77,8 +95,8 @@
   <div class="dl"><div class="id" id="did"></div><div class="nm" id="dnm"></div><div class="tags" id="dtags"></div></div>
 </dialog>
 
-<footer>Happy postcarding! – Adhi, Pune</footer>
-<div class="airmail"></div>
+<footer>Happy postcarding! · Made with <span class="h">♥</span> by Adithyan Peringode</footer>
+<div class="band bottom"></div>
 
 <script>
 /* ===== EDIT HERE =====
