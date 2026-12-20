@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peringodan's Postcards</title>
+<meta name="description" content="Peringodan's Postcards – cards available for swap from Adhi in Pune, India. Pick one by its number.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4ecdc; --card:#fffaf0; --ink:#2b2420; --muted:#7a6a5c;
+    --red:#c8372d; --blue:#1f4e8c; --line:#e2d5bd; --chip:#efe3cc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#1d1a17; --card:#2a2622; --ink:#f1e8da; --muted:#b3a593;
+      --line:#3d3731; --chip:#3a332c;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#1d1a17; --card:#2a2622; --ink:#f1e8da; --muted:#b3a593;
+    --line:#3d3731; --chip:#3a332c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+  .airmail{height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,transparent 14px 28px,var(--blue) 28px 42px,transparent 42px 56px)}
+  header{max-width:1100px;margin:0 auto;padding:32px 16px 8px}
+  h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,7vw,3.6rem);margin:0;line-height:1}
+  .sub{color:var(--muted);margin:6px 0 18px}
+  .how{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem}
+  .how b{color:var(--red)}
+  .controls{max-width:1100px;margin:0 auto;padding:18px 16px 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 12px;border-radius:999px;font:500 .88rem Inter,sans-serif;cursor:pointer}
+  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  input[type=search]{flex:1 1 200px;min-width:0;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+  .count{max-width:1100px;margin:0 auto;padding:4px 16px;color:var(--muted);font-size:.85rem}
+  main{max-width:1100px;margin:0 auto;padding:8px 16px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+  .pc{background:var(--card);border-radius:10px;padding:8px 8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.08);cursor:pointer;transition:transform .15s}
+  .pc:hover{transform:translateY(-3px) rotate(-.5deg)}
+  .ph{aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:var(--chip);display:grid;place-items:center}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph span{font-family:Caveat,cursive;font-size:2rem;color:var(--muted)}
+  .id{font-family:Caveat,cursive;font-size:1.6rem;color:var(--red);line-height:1;margin-top:8px}
+  .nm{font-size:.86rem;font-weight:500;margin-top:2px}
+  .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .tag{font-size:.7rem;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
+  .tag.in{background:#e7f0e3;color:#3d6b2f}
+  .tag.two{background:#fdeedc;color:#a0581b}
+  dialog{border:none;border-radius:14px;padding:0;max-width:min(92vw,820px);background:var(--card);color:var(--ink)}
+  dialog::backdrop{background:rgba(0,0,0,.7)}
+  dialog img{width:100%;display:block;max-height:70vh;object-fit:contain;background:#000}
+  .dl{padding:14px 18px 18px}
+  .dl .id{margin:0}
+  .close{position:absolute;top:8px;right:10px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:999px;width:34px;height:34px;font-size:1.2rem;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 32px}
+</style>
+</head>
+<body>
+<div class="airmail"></div>
+<header>
+  <h1>Peringodan's Postcards</h1>
+  <p class="sub">Hello from Pune, India! These are the postcards I can send you right now.</p>
+  <div class="how">
+    <b>How to pick:</b> tap a card to see it bigger, then send me its number (like <b>P42</b>).
+    No preference? Just say "surprise me" and I'll choose one I think you'll love.
+  </div>
+</header>
+
+<div class="controls" id="chips"></div>
+<div class="controls"><input type="search" id="q" placeholder="Search: tiger, lighthouse, cat, temple…"></div>
+<div class="count" id="count"></div>
+<main id="grid"></main>
+
+<dialog id="dlg">
+  <button class="close" onclick="dlg.close()" aria-label="Close">×</button>
+  <img id="dimg" alt="">
+  <div class="dl"><div class="id" id="did"></div><div class="nm" id="dnm"></div><div class="tags" id="dtags"></div></div>
+</dialog>
+
+<footer>Find me as <b>adithyanperingode</b> on Postcrossing and Postcard United · Happy postcarding! – Adhi</footer>
+<div class="airmail"></div>
+
+<script>
+/* ===== EDIT HERE =====
+   Sent a card? Add its number to SENT and it disappears from the page.
+   Photos live in the "photos" folder next to this file.               */
+const SENT = [];
+
+// [id, name, category, photo file, extra tag]
+// categories: nature, heritage, art, fun, travel, india
+// extra tag: "" | "rel" (religious theme) | "in" (India only) | "two" (2 left)
+const CARDS = [
+ ["P1","Royal Procession – Kalighat painting","art","P1.jpg",""],
+ ["P2","Goddess Durga on Tiger – Kalamkari","art","P2.jpg","rel"],
+ ["P6","Tarpa Dance – Warli art","art","P6.jpg",""],
+ ["P7","Goddess on Lion – Gond art","art","P7.jpg","rel"],
+ ["P8","Bailey's Dungeon, Srirangapatna","heritage","IMG_20261219_114752_1.jpg",""],
+ ["P9","Kolkata market stall – City of Joy","travel","IMG_20261219_115214_1.jpg",""],
+ ["P10","Yakshagana folk theatre","art","IMG_20261219_115235.jpg",""],
+ ["P11","Fountain and clock tower","heritage","IMG_20261219_115248.jpg",""],
+ ["P12","Rishi Ashtavakra","art","IMG_20261219_115312.jpg","rel"],
+ ["P13","Martyrs' Day – Gandhi","india","IMG_20261219_115338.jpg","in"],
+ ["P14","Bengal tiger – National Animal","nature","IMG_20261219_115509.jpg",""],
+ ["P15","Whispers in Stone – rock art","heritage","IMG_20261219_115524.jpg",""],
+ ["P16","Jan Bhavan – aerial watercolour","india","IMG_20261219_115540.jpg","in"],
+ ["P17","Bridging the Digital Divide","india","IMG_20261219_115554.jpg","in"],
+ ["P18","Ink sketch – figures","art","IMG_20261219_115604.jpg",""],
+ ["P19","Mahadevi Varma – Hindi poet","india","IMG_20261219_115612.jpg","in"],
+ ["P20","Leo – zodiac cartoon","fun","IMG_20261219_115632.jpg",""],
+ ["P21","India–Maldives 60 years – boats","travel","IMG_20261219_115650.jpg",""],
+ ["P22","Steam locomotive 5972 – sketch","travel","IMG_20261219_115700.jpg",""],
+ ["P23","Ugratara Shaktipeeth, Saharsa","india","IMG_20261219_115708.jpg","rel"],
+ ["P24","Black & white architecture","heritage","IMG_20261219_115715.jpg",""],
+ ["P25","Mughal-style palace – watercolour","heritage","IMG_20261219_115724.jpg",""],
+ ["P26","India Moves On – auto-rickshaw pop art","fun","IMG_20261219_115736.jpg",""],
+ ["P27","Woman with pot – Kerala mural style","art","IMG_20261219_115748.jpg",""],
+ ["P28","Javan Rhinoceros – Five Survivors","nature","IMG_20261219_115756.jpg",""],
+ ["P29","Blue flowers & sky","nature","IMG_20261219_115804.jpg",""],
+ ["P30","Veena – Tamil poetry","art","IMG_20261219_115814.jpg",""],
+ ["P31","Temple tank & gopuram – watercolour","heritage","IMG_20261219_115824.jpg","rel"],
+ ["P32","Dhai Akhar – the art of writing","art","IMG_20261219_115831.jpg",""],
+ ["P33","Island lighthouse & boats","travel","IMG_20261219_115840.jpg",""],
+ ["P34","Remembering Chhatrapati Shivaji","india","IMG_20261219_115847.jpg","in"],
+ ["P35","Tirupati Laddu – GI tag","fun","IMG_20261219_115902.jpg",""],
+ ["P36","Sleeping man – stipple art","art","IMG_20261219_115912.jpg",""],
+ ["P37","Pt. Ram Chatur Mallick – Dhrupad","india","IMG_20261219_115923.jpg","in"],
+ ["P38","Russet Sparrow – World Sparrow Day","nature","IMG_20261219_115932.jpg",""],
+ ["P39","Gingee Fort – UNESCO sketch","heritage","IMG_20261219_115941.jpg",""],
+ ["P40","Darasuram temple","heritage","IMG_20261219_115954.jpg",""],
+ ["P41","Kolli Hills – hairpin bends","travel","IMG_20261219_120013.jpg",""],
+ ["P42","Taj Mahal from above","heritage","IMG_20261219_120024.jpg",""],
+ ["P43","Kombai – Dog Breeds of India","fun","IMG_20261219_120032.jpg",""],
+ ["P44","Greetings from Pondicherry – lighthouse","travel","IMG_20261219_120040.jpg",""],
+ ["P45","Manu Bhaker – Paris 2024 shooting","fun","IMG_20261219_120051.jpg",""],
+ ["P46","Mahabalipuram Lighthouse","travel","IMG_20261219_120059.jpg",""],
+ ["P47","Pongal – I love Postcrossing","fun","IMG_20261219_120110.jpg",""],
+ ["P48","Parashurama – Kalamkari style","art","IMG_20261219_120120.jpg","rel"],
+ ["P49","Travancore Tortoise","nature","IMG_20261219_120127.jpg",""],
+ ["P50","Phayre's Leaf Monkey","nature","IMG_20261219_120136.jpg",""],
+ ["P51","Agarwood tree – watercolour","nature","IMG_20261219_120146.jpg",""],
+ ["P52","Rex Theatre, Bengaluru","travel","IMG_20261219_120156.jpg",""],
+ ["P53","Tokyo 2020 – United by Emotion","fun","IMG_20261219_120204.jpg",""],
+ ["P54","Reflections – Madras sketch","travel","IMG_20261219_120256.jpg",""],
+ ["P55","Kudai Koothu – ancient Tamil dance","art","IMG_20261219_120310.jpg",""],
+ ["P56","Maha Kumbh Mela, Prayagraj","heritage","IMG_20261219_120317.jpg","rel"],
+ ["P57","World Postcard Day bunny","fun","IMG_20261219_120325.jpg",""],
+ ["P58","Shri Ram Janmabhoomi, Ayodhya","india","IMG_20261219_120333.jpg","rel"],
+ ["P59","Terracotta Temples of India","heritage","IMG_20261219_120342.jpg",""],
+ ["P60","Common Krait – snake","nature","IMG_20261219_120350.jpg","two"],
+ ["P61","Two insects – nature sketch","nature","IMG_20261219_120515.jpg",""],
+ ["P62","Mankameshwar Mandir, Prayagraj","heritage","IMG_20261219_120524.jpg","rel"],
+ ["P63","Amrapali – Epitome of Dance","art","IMG_20261219_120532.jpg",""],
+ ["P64","Chess – The Art of Thinking Ahead","art","IMG_20261219_120542.jpg",""],
+ ["P65","African forest elephant","nature","IMG_20261219_120549.jpg",""],
+ ["P66","Happy Birthday – hot-air balloon","fun","IMG_20261219_120953.jpg",""],
+ ["P67","Kota Chambal Bridge","travel","IMG_20261219_121002.jpg",""],
+ ["P68","Pink floral figure sketch","art","IMG_20261219_121010.jpg",""],
+ ["P69","Great Cormorant","nature","IMG_20261219_121018.jpg",""],
+ ["P70","Temple & city collage sketch","art","IMG_20261219_121027.jpg",""],
+ ["P71","Pi Approximation Day (orange)","fun","IMG_20261219_121034.jpg",""],
+ ["P72","Cottonflower matchbox label","art","IMG_20261219_121042.jpg",""],
+ ["P73","Chennakeshava Temple, Somanathapura","heritage","IMG_20261219_121051.jpg",""],
+ ["P74","Hiker at sunrise","nature","IMG_20261219_121100.jpg",""],
+ ["P75","Darjeeling toy train","travel","IMG_20261219_121108.jpg",""],
+ ["P76","Kolam-style lamp","art","IMG_20261219_121116.jpg",""],
+ ["P77","Icons of the Western Ghats","nature","IMG_20261219_121125.jpg",""],
+ ["P78","Pi Day (blue)","fun","IMG_20261219_121133.jpg",""],
+ ["P79","Trophy Heads 1910 – museum","heritage","IMG_20261219_121143.jpg",""],
+ ["P80","World Peace Pagoda, Lumbini","heritage","IMG_20261219_121150.jpg","rel"],
+ ["P81","Kayu's World is Round","fun","IMG_20261219_121159.jpg",""],
+ ["P82","Military Literature Festival","india","IMG_20261219_121207.jpg","in"],
+ ["P83","Scouts & Guides Diamond Jubilee","india","IMG_20261219_121214.jpg","in"],
+ ["P84","Ravanhatha – folk instrument","art","IMG_20261219_121223.jpg",""],
+ ["P85","Classical dancer","art","IMG_20261219_121231.jpg",""],
+ ["P86","Krishna painting","art","IMG_20261219_121241.jpg","rel"],
+ ["P87","Espurresso – cat in a cup","fun","IMG_20261219_121249.jpg",""],
+ ["P88","Garden house, Bangalore","travel","IMG_20261219_121256.jpg",""],
+ ["P89","Wooden dolls – Traditional Toys","art","IMG_20261219_121303.jpg",""],
+ ["P90","Byadagi Chilli – GI tag","fun","IMG_20261219_121312.jpg",""],
+ ["P91","M. Chinnaswamy Stadium – cricket","fun","IMG_20261219_121318.jpg",""],
+ ["P92","All Saints Cathedral, Prayagraj","heritage","IMG_20261219_121329.jpg","rel"],
+ ["P93","World Postcard Day meet-up, Shimla","fun","IMG_20261219_121338.jpg",""],
+ ["P94","Ondiveeran – freedom fighter","india","IMG_20261219_121344.jpg","in"],
+ ["P95","I see a Smile – Rotary","india","IMG_20261219_121351.jpg","in"],
+ ["P96","Ajeet Singh – Paris 2024","fun","IMG_20261219_121358.jpg",""],
+ ["P97","Gingee Fort – Troy of the East","heritage","IMG_20261219_121407.jpg",""],
+ ["P98","Discover Yoga – girl & dog","fun","IMG_20261219_121415.jpg",""],
+ ["P99","I'm a Cat Person","fun","IMG_20261219_121421.jpg",""],
+ ["P100","Ewing Christian College","india","IMG_20261219_121428.jpg","in"],
+ ["P101","Banyan roots","nature","IMG_20261219_121435.jpg",""],
+ ["P102","International Yoga Day","fun","IMG_20261219_121442.jpg",""],
+ ["P103","Salute a Soldier","india","IMG_20261219_121502.jpg","in"],
+ ["P104","Illustrated India map","travel","IMG_20261219_121512.jpg",""],
+ ["P105","Hyderabad Marathon – Charminar","travel","IMG_20261219_121545.jpg",""],
+];
+
+const CATS = {all:"All",nature:"Wildlife & Nature",heritage:"Heritage",art:"Indian Art",travel:"Places, Trains & Lighthouses",fun:"Fun & Cute",india:"India only"};
+const TAGS = {rel:["Religious theme",""],in:["India only","in"],two:["2 available","two"]};
+let cat="all", q="";
+
+const chips=document.getElementById("chips"), grid=document.getElementById("grid");
+Object.entries(CATS).forEach(([k,v])=>{
+  const b=document.createElement("button"); b.className="chip"+(k==="all"?" on":""); b.textContent=v;
+  b.onclick=()=>{cat=k;[...chips.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");draw();};
+  chips.appendChild(b);
+});
+document.getElementById("q").oninput=e=>{q=e.target.value.toLowerCase().trim();draw();};
+
+function tagHTML(t){return t&&TAGS[t]?`<span class="tag ${TAGS[t][1]}">${TAGS[t][0]}</span>`:"";}
+function photo(c){return `<img loading="lazy" src="photos/${c[3]}" alt="${c[1]}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${c[0]}'}))">`;}
+
+function draw(){
+  const list=CARDS.filter(c=>!SENT.includes(c[0]) && (cat==="all"||c[2]===cat) &&
+    (!q || (c[0]+" "+c[1]+" "+CATS[c[2]]).toLowerCase().includes(q)));
+  document.getElementById("count").textContent=`${list.length} card${list.length===1?"":"s"} available`;
+  grid.innerHTML=list.map(c=>`<div class="pc" data-id="${c[0]}"><div class="ph">${photo(c)}</div>
+    <div class="id">${c[0]}</div><div class="nm">${c[1]}</div><div class="tags">${tagHTML(c[4])}</div></div>`).join("");
+  grid.querySelectorAll(".pc").forEach(el=>el.onclick=()=>open(CARDS.find(c=>c[0]===el.dataset.id)));
+}
+const dlg=document.getElementById("dlg");
+function open(c){
+  document.getElementById("dimg").src="photos/"+c[3];
+  document.getElementById("did").textContent=c[0];
+  document.getElementById("dnm").textContent=c[1];
+  document.getElementById("dtags").innerHTML=tagHTML(c[4]);
+  dlg.showModal();
+}
+dlg.onclick=e=>{if(e.target===dlg)dlg.close();};
+draw();
+</script>
+</body>
+</html>
