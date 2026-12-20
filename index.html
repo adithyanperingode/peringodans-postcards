@@ -55,6 +55,13 @@
   .dl{padding:14px 18px 18px}
   .dl .id{margin:0}
   .close{position:absolute;top:8px;right:10px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:999px;width:34px;height:34px;font-size:1.2rem;cursor:pointer}
+  .aboutbtn{margin-top:12px;font:400 .95rem "Special Elite",monospace;letter-spacing:.04em;color:var(--blue);background:var(--card);border:1.5px dashed var(--blue);border-radius:6px;padding:6px 12px;cursor:pointer}
+  .aboutbtn:hover{background:var(--blue);color:#fff;border-style:solid}
+  #about .ab{padding:26px 24px 22px;max-width:620px}
+  #about h2{font-family:"Rozha One",Georgia,serif;font-weight:400;color:var(--red);font-size:1.9rem;margin:0 0 10px}
+  #about p{margin:0 0 12px}
+  #about .sig{font-family:"Special Elite",monospace;color:var(--blue)}
+  #about .close{background:var(--chip);color:var(--ink)}
   footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 16px 28px}
   footer .h{color:var(--red)}
 </style>
@@ -65,6 +72,7 @@
   <div>
     <h1>Peringodan's Postcards</h1>
     <p class="sub">Hi, I'm Adithyan Peringode from Pune, India. These are the postcards I'd be happy to swap with you. Pick one you love and let me know!</p>
+    <button class="aboutbtn" type="button" onclick="document.getElementById('about').showModal()">✉ About me</button>
   </div>
   <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
     <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3"/>
@@ -88,6 +96,18 @@
 <div class="controls"><input type="search" id="q" placeholder="Search: tiger, lighthouse, cat, temple…"></div>
 <div class="count" id="count"></div>
 <main id="grid"></main>
+
+<dialog id="about" aria-label="About me">
+  <button class="close" onclick="this.closest('dialog').close()" aria-label="Close">×</button>
+  <div class="ab">
+    <h2>About me</h2>
+    <p>Hello! I'm Adithyan, but friends call me Adhi. I'm originally from Kerala (the green, coconut-and-backwaters state in the south), now living in Pune, a city of old forts, monsoon hills and spicy misal pav.</p>
+    <p>By day I'm an engineer, by night an MBA student, so I live between office meetings and college gossip. Next up is a DBA, so one day you might have to call me Dr. Adhi!</p>
+    <p>I'm a curious person who picks up whatever catches my interest. I love reading (mostly in Malayalam, my mother tongue) and writing whatever comes to mind. One day I'd love to be a bestselling author. I also enjoy writing postcards, pixel art, zentangle and journaling. And I'm a bit obsessed with AI: I experiment with it and build small tools for myself and my friends.</p>
+    <p>Not sure what to write? Tell me something unique about your country or hometown, something that happens nowhere else in the world.</p>
+    <p class="sig">– Adhi</p>
+  </div>
+</dialog>
 
 <dialog id="dlg">
   <button class="close" onclick="dlg.close()" aria-label="Close">×</button>
@@ -247,6 +267,7 @@ function open(c){
   dlg.showModal();
 }
 dlg.onclick=e=>{if(e.target===dlg)dlg.close();};
+const ab=document.getElementById("about");ab.onclick=e=>{if(e.target===ab)ab.close();};
 draw();
 </script>
 </body>
