@@ -262,7 +262,7 @@ function draw(){
 }
 const dlg=document.getElementById("dlg");
 function open(c){
-  document.getElementById("dimg").src="large/"+c[0]+".jpg";
+  const im=document.getElementById("dimg");im.dataset.id=c[0];im.src="thumbs/"+c[0]+".jpg";const big=new Image();big.onload=()=>{if(im.dataset.id===c[0])im.src=big.src;};big.src="large/"+c[0]+".jpg";
   document.getElementById("did").textContent=c[0];
   document.getElementById("dnm").textContent=c[1];
   document.getElementById("dtags").innerHTML=tagHTML(c[4]);
